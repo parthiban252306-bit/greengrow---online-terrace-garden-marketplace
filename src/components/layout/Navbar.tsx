@@ -13,6 +13,7 @@ import {
   Store,
   Layers,
   Search,
+  LayoutDashboard,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { LocationModal } from '../shared/LocationModal';
@@ -239,7 +240,7 @@ export const Navbar: React.FC = () => {
                       <button
                         onClick={() => {
                           setRole('customer');
-                          navigate('/');
+                          navigate('/customer-dashboard');
                         }}
                         className={`py-1 text-center font-medium rounded-md text-[11px] ${
                           currentRole === 'customer'
@@ -280,6 +281,13 @@ export const Navbar: React.FC = () => {
 
                   {/* Links */}
                   <div className="py-1">
+                    <Link
+                      to="/customer-dashboard"
+                      className="flex items-center gap-2 px-4 py-2 hover:bg-emerald-50/80 text-emerald-900 font-semibold"
+                    >
+                      <LayoutDashboard className="w-4 h-4 text-emerald-700" />
+                      <span>Customer Dashboard</span>
+                    </Link>
                     <Link
                       to="/orders"
                       className="flex items-center gap-2 px-4 py-2 hover:bg-stone-50 text-stone-700 font-medium"
@@ -392,6 +400,13 @@ export const Navbar: React.FC = () => {
                 className="py-1.5 text-emerald-800 font-bold"
               >
                 Become a Seller (Sell Rooftop Harvest)
+              </Link>
+              <Link
+                to="/customer-dashboard"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="py-1.5 text-emerald-800 font-bold"
+              >
+                Customer Dashboard
               </Link>
               <Link
                 to="/orders"

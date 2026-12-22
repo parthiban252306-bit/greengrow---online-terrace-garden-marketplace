@@ -16,6 +16,7 @@ import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AuthPage } from './pages/AuthPage';
 import { WishlistPage } from './pages/WishlistPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { CustomerDashboardPage } from './pages/CustomerDashboardPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { CheckCircle2 } from 'lucide-react';
 
@@ -59,6 +60,7 @@ export default function App() {
               <Route path="/checkout" element={<CheckoutPage />} />
               <Route path="/order-confirmation/:id" element={<OrderConfirmationPage />} />
               <Route path="/orders" element={<MyOrdersPage />} />
+              <Route path="/customer-dashboard" element={<CustomerDashboardPage />} />
               <Route path="/seller-dashboard" element={<SellerDashboardPage />} />
               <Route path="/seller-register" element={<SellerRegisterPage />} />
               <Route path="/admin-dashboard" element={<AdminDashboardPage />} />

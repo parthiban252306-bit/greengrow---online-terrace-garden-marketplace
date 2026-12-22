@@ -119,6 +119,7 @@ export interface AppUser {
   email: string;
   role: UserRole;
   phone?: string;
+  address?: string;
   city?: string;
   pincode?: string;
   sellerGardenId?: string; // If role is seller
