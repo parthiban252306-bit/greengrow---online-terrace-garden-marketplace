@@ -1,0 +1,6 @@
+{
+  "name": "GreenGrow – Online Terrace Garden Marketplace",
+  "description": "India's dedicated multi-vendor marketplace connecting fresh home and terrace garden growers directly with local customers within a 30 KM radius.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

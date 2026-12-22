@@ -1,0 +1,77 @@
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AppProvider, useApp } from './context/AppContext';
+import { Navbar } from './components/layout/Navbar';
+import { Footer } from './components/layout/Footer';
+import { HomePage } from './pages/HomePage';
+import { ProductsPage } from './pages/ProductsPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
+import { MyOrdersPage } from './pages/MyOrdersPage';
+import { SellerDashboardPage } from './pages/SellerDashboardPage';
+import { SellerRegisterPage } from './pages/SellerRegisterPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { AuthPage } from './pages/AuthPage';
+import { WishlistPage } from './pages/WishlistPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { AboutUsPage } from './pages/AboutUsPage';
+import { CheckCircle2 } from 'lucide-react';
+
+// Scroll to top on route change
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+// Global Toast notification toast renderer
+function ToastRenderer() {
+  const { toastMessage } = useApp();
+  if (!toastMessage) return null;
+
+  return (
+    <div className="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-4 duration-200">
+      <div className="bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold border border-stone-800">
+        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <span>{toastMessage}</span>
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-stone-900 selection:bg-emerald-200 selection:text-emerald-950">
+          <Navbar />
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/products" element={<ProductsPage />} />
+              <Route path="/product/:id" element={<ProductDetailPage />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/order-confirmation/:id" element={<OrderConfirmationPage />} />
+              <Route path="/orders" element={<MyOrdersPage />} />
+              <Route path="/seller-dashboard" element={<SellerDashboardPage />} />
+              <Route path="/seller-register" element={<SellerRegisterPage />} />
+              <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
+              <Route path="/auth" element={<AuthPage />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/about" element={<AboutUsPage />} />
+            </Routes>
+          </main>
+          <Footer />
+          <ToastRenderer />
+        </div>
+      </BrowserRouter>
+    </AppProvider>
+  );
+}
