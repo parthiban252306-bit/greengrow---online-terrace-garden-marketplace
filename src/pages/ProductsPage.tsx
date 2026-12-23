@@ -179,7 +179,7 @@ export const ProductsPage: React.FC = () => {
                 Garden Category
               </label>
               <div className="space-y-1 text-xs">
-                {['All', 'Vegetables', 'Fruits', 'Leafy Greens'].map((cat) => (
+                {['All', 'Vegetables', 'Fruits', 'Leafy Greens', 'Plants', 'Seeds & Kits', 'Organic Compost'].map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
@@ -298,7 +298,7 @@ export const ProductsPage: React.FC = () => {
               <div>
                 <label className="font-bold text-stone-800 block mb-1">Category</label>
                 <div className="flex flex-wrap gap-2">
-                  {['All', 'Vegetables', 'Fruits', 'Leafy Greens'].map((cat) => (
+                  {['All', 'Vegetables', 'Fruits', 'Leafy Greens', 'Plants', 'Seeds & Kits', 'Organic Compost'].map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}

@@ -46,10 +46,10 @@ export const CheckoutPage: React.FC = () => {
   const [fullName, setFullName] = useState(currentUser?.name || 'Sathish Kumar');
   const [phone, setPhone] = useState(currentUser?.phone || '+91 98401 23456');
   const [streetAddress, setStreetAddress] = useState(
-    'Flat 302, Green Meadows Apartment, 5th Cross Road'
+    currentUser?.address || 'Flat 302, Green Meadows Apartment, 5th Cross Road'
   );
-  const [city, setCity] = useState(currentLocation.city || 'Madurai');
-  const [pincode, setPincode] = useState(currentLocation.pincode || '625020');
+  const [city, setCity] = useState(currentUser?.city || currentLocation.city || 'Madurai');
+  const [pincode, setPincode] = useState(currentUser?.pincode || currentLocation.pincode || '625020');
   const [deliveryNotes, setDeliveryNotes] = useState('');
 
   // Payment method

@@ -1,4 +1,4 @@
-export type ProductCategory = 'Vegetables' | 'Fruits' | 'Leafy Greens';
+export type ProductCategory = 'Vegetables' | 'Fruits' | 'Leafy Greens' | 'Plants' | 'Seeds & Kits' | 'Organic Compost';
 
 export type ProductUnit = 'kg' | 'gram' | 'bunch';
 
@@ -119,6 +119,7 @@ export interface AppUser {
   email: string;
   role: UserRole;
   phone?: string;
+  address?: string;
   city?: string;
   pincode?: string;
   sellerGardenId?: string; // If role is seller

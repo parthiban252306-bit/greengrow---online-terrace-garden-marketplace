@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
-  Sprout,
   MapPin,
   ShoppingBag,
   Heart,
@@ -13,7 +12,9 @@ import {
   Store,
   Layers,
   Search,
+  LayoutDashboard,
 } from 'lucide-react';
+import { AnimatedGreenGrowLogo } from '../shared/AnimatedGreenGrowLogo';
 import { useApp } from '../../context/AppContext';
 import { LocationModal } from '../shared/LocationModal';
 
@@ -47,7 +48,7 @@ export const Navbar: React.FC = () => {
     <>
       {/* Top Banner (Max 1 slim banner per e-commerce guidelines) */}
       <div className="bg-[#14422B] text-emerald-100 text-[11px] sm:text-xs py-1.5 px-4 text-center border-b border-emerald-950 font-medium">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <span className="hidden sm:inline">
             Directly from local terrace gardeners to your kitchen
           </span>
@@ -62,16 +63,14 @@ export const Navbar: React.FC = () => {
 
       {/* Main Navigation Bar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-6">
+        <div className="mx-auto flex h-18 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-6 lg:px-8">
           
           {/* ZONE 1: Brand Wordmark (Single text element with green leaf logo) */}
           <Link
             to="/"
             className="flex items-center gap-2.5 text-stone-900 group whitespace-nowrap shrink-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-[#14422B] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-              <Sprout className="w-6 h-6 stroke-[2.2]" />
-            </div>
+            <AnimatedGreenGrowLogo variant="dark" mode="breeze" showHalo className="h-10 w-10 shrink-0" />
             <div className="flex flex-col">
               <span className="text-xl font-extrabold tracking-tight text-emerald-950 font-display">
                 Green<span className="text-emerald-700">Grow</span>
@@ -82,87 +81,26 @@ export const Navbar: React.FC = () => {
             </div>
           </Link>
 
-          {/* ZONE 2: 4-5 Clean Nav Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-stone-700">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                `transition-colors hover:text-emerald-800 whitespace-nowrap ${
-                  isActive ? 'text-emerald-800 border-b-2 border-emerald-800 pb-0.5' : ''
-                }`
-              }
-            >
-              Home
-            </NavLink>
-            <NavLink
-              to="/products?category=Vegetables"
-              className={({ isActive }) =>
-                `transition-colors hover:text-emerald-800 whitespace-nowrap ${
-                  isActive ? 'text-emerald-800' : ''
-                }`
-              }
-            >
-              Vegetables
-            </NavLink>
-            <NavLink
-              to="/products?category=Fruits"
-              className={({ isActive }) =>
-                `transition-colors hover:text-emerald-800 whitespace-nowrap ${
-                  isActive ? 'text-emerald-800' : ''
-                }`
-              }
-            >
-              Fruits
-            </NavLink>
-            <NavLink
-              to="/products?category=Leafy Greens"
-              className={({ isActive }) =>
-                `transition-colors hover:text-emerald-800 whitespace-nowrap ${
-                  isActive ? 'text-emerald-800' : ''
-                }`
-              }
-            >
-              Leafy Greens
-            </NavLink>
-            <NavLink
-              to="/seller-register"
-              className="text-emerald-700 hover:text-emerald-900 font-bold whitespace-nowrap flex items-center gap-1"
-            >
-              <Store className="w-4 h-4" />
-              <span>Become a Seller</span>
-            </NavLink>
-            <NavLink
-              to="/about"
-              className={({ isActive }) =>
-                `transition-colors hover:text-stone-900 whitespace-nowrap ${
-                  isActive ? 'text-emerald-800' : ''
-                }`
-              }
-            >
-              About Us
-            </NavLink>
-          </nav>
-
           {/* ZONE 3: Actions Cluster (Location, Search, Cart, Profile) */}
           <div className="flex items-center gap-3 shrink-0">
             
             {/* Quick Search Bar (Desktop) */}
-            <form onSubmit={handleSearch} className="hidden md:flex items-center relative w-48 xl:w-60">
+            <form onSubmit={handleSearch} className="hidden md:flex items-center relative w-72 lg:w-96 xl:w-[440px]">
               <input
                 type="text"
-                placeholder="Search greens, fruits..."
+                placeholder="Search fresh vegetables, fruits, keerai..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-stone-100 hover:bg-stone-50 border border-stone-200 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-emerald-700 focus:bg-white transition-all"
+                className="w-full pl-10 pr-4 py-2.5 text-sm bg-stone-100 hover:bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-700/20 focus:border-emerald-700 focus:bg-white transition-all duration-200"
               />
-              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 pointer-events-none" />
+              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none" />
             </form>
 
             {/* Location Selector Trigger */}
             <button
               type="button"
               onClick={() => setIsLocationModalOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 hover:border-emerald-300 bg-stone-50/80 hover:bg-white text-xs font-semibold text-stone-800 transition-colors shadow-2xs max-w-[130px] sm:max-w-[170px]"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 hover:border-emerald-300 bg-stone-50/80 hover:bg-white text-xs font-semibold text-stone-800 transition-all duration-200 shadow-2xs max-w-[130px] sm:max-w-[170px] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30"
               title="Change Delivery Location"
             >
               <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
@@ -173,7 +111,7 @@ export const Navbar: React.FC = () => {
             {/* Wishlist */}
             <Link
               to="/wishlist"
-              className="relative p-2 text-stone-600 hover:text-rose-600 hover:bg-stone-100 rounded-lg transition-colors hidden sm:flex"
+              className="relative p-2 text-stone-600 hover:text-rose-600 hover:bg-stone-100 rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30 hidden sm:flex"
               title="My Wishlist"
             >
               <Heart className="w-5 h-5" />
@@ -187,7 +125,7 @@ export const Navbar: React.FC = () => {
             {/* Cart Trigger */}
             <Link
               to="/cart"
-              className="relative flex items-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 rounded-xl font-semibold text-xs transition-colors border border-emerald-200 shadow-2xs"
+              className="relative flex items-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 rounded-xl font-semibold text-xs transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30 border border-emerald-200 shadow-2xs"
             >
               <ShoppingBag className="w-4 h-4 text-emerald-800" />
               <span className="hidden sm:inline">Cart</span>
@@ -203,7 +141,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                className="flex items-center gap-1.5 p-1.5 rounded-xl border border-stone-200 hover:border-emerald-300 text-stone-700 hover:bg-stone-50 transition-colors"
+                className="flex items-center gap-1.5 p-1.5 rounded-xl border border-stone-200 hover:border-emerald-300 text-stone-700 hover:bg-stone-50 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30"
                 title="Account & Role Switcher"
               >
                 <div className="w-7 h-7 rounded-lg bg-stone-200 text-stone-700 flex items-center justify-center text-xs font-bold">
@@ -239,7 +177,7 @@ export const Navbar: React.FC = () => {
                       <button
                         onClick={() => {
                           setRole('customer');
-                          navigate('/');
+                          navigate('/customer-dashboard');
                         }}
                         className={`py-1 text-center font-medium rounded-md text-[11px] ${
                           currentRole === 'customer'
@@ -280,6 +218,13 @@ export const Navbar: React.FC = () => {
 
                   {/* Links */}
                   <div className="py-1">
+                    <Link
+                      to="/customer-dashboard"
+                      className="flex items-center gap-2 px-4 py-2 hover:bg-emerald-50/80 text-emerald-900 font-semibold"
+                    >
+                      <LayoutDashboard className="w-4 h-4 text-emerald-700" />
+                      <span>Customer Dashboard</span>
+                    </Link>
                     <Link
                       to="/orders"
                       className="flex items-center gap-2 px-4 py-2 hover:bg-stone-50 text-stone-700 font-medium"
@@ -342,6 +287,17 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
+        <nav aria-label="Shop categories" className="mx-auto hidden w-full max-w-[1440px] items-center justify-center gap-9 border-t border-stone-100 px-4 py-4 text-sm font-semibold text-stone-700 sm:px-6 lg:flex lg:px-8">
+          <NavLink to="/" className={({ isActive }) => `whitespace-nowrap transition-colors hover:text-emerald-800 ${isActive ? 'text-emerald-800' : ''}`}>Home</NavLink>
+          <NavLink to="/products?category=Vegetables" className="whitespace-nowrap transition-colors hover:text-emerald-800">Vegetables</NavLink>
+          <NavLink to="/products?category=Fruits" className="whitespace-nowrap transition-colors hover:text-emerald-800">Fruits</NavLink>
+          <NavLink to="/products?category=Leafy Greens" className="whitespace-nowrap transition-colors hover:text-emerald-800">Leafy Greens</NavLink>
+          <NavLink to="/products?category=Plants" className="whitespace-nowrap transition-colors hover:text-emerald-800">Terrace Plants</NavLink>
+          <NavLink to="/products?category=Seeds%20%26%20Kits" className="whitespace-nowrap transition-colors hover:text-emerald-800">Seeds &amp; Grow Kits</NavLink>
+          <NavLink to="/products?category=Organic%20Compost" className="whitespace-nowrap transition-colors hover:text-emerald-800">Organic Compost</NavLink>
+          <NavLink to="/about" className="whitespace-nowrap transition-colors hover:text-emerald-800">About Us</NavLink>
+        </nav>
+
         {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
           <div className="lg:hidden border-t border-stone-200 bg-white px-4 py-4 space-y-3">
@@ -387,11 +343,32 @@ export const Navbar: React.FC = () => {
                 Leafy Greens
               </Link>
               <Link
-                to="/seller-register"
+                to="/products?category=Plants"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="py-1.5 hover:text-emerald-800"
+              >
+                Terrace Plants
+              </Link>
+              <Link
+                to="/products?category=Seeds%20%26%20Kits"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="py-1.5 hover:text-emerald-800"
+              >
+                Seeds &amp; Grow Kits
+              </Link>
+              <Link
+                to="/products?category=Organic%20Compost"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="py-1.5 hover:text-emerald-800"
+              >
+                Organic Compost
+              </Link>
+              <Link
+                to="/customer-dashboard"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="py-1.5 text-emerald-800 font-bold"
               >
-                Become a Seller (Sell Rooftop Harvest)
+                Customer Dashboard
               </Link>
               <Link
                 to="/orders"

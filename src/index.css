@@ -4,6 +4,12 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    --color-surface: #FAF9F5;
+    --color-surface-raised: #FFFFFF;
+    --color-border: #E7E5E4;
+    --color-emerald: #166534;
+    --color-sage: #DDEBDD;
+    --color-terracotta: #C65D32;
   }
 }
 
@@ -15,6 +21,115 @@ body {
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
+}
+
+header nav[aria-label="Shop categories"] a {
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+header nav[aria-label="Shop categories"] a:hover {
+  transform: translateY(-1px);
+}
+
+header nav[aria-label="Shop categories"] a:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid #166534;
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #022c22;
+  background: #d1fae5;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes heroSlideIn {
+  from { opacity: 0.65; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ambientFloat {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(0.98); }
+  to { transform: translate3d(2%, 2%, 0) scale(1.06); }
+}
+
+@keyframes leafSway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { transform: translate3d(8px, -12px, 0) rotate(7deg); }
+}
+
+@keyframes pollenDrift {
+  0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.75); }
+  20%, 75% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate3d(18px, -42px, 0) scale(1.15); }
+}
+
+@keyframes gardenVideoDrift {
+  from { transform: scale(1.04) translate3d(-0.5%, -0.5%, 0); }
+  to { transform: scale(1.13) translate3d(0.8%, 0.6%, 0); }
+}
+
+@keyframes sunbeamSweep {
+  from { opacity: 0.2; transform: translate3d(-5%, -2%, 0) rotate(-8deg); }
+  to { opacity: 0.65; transform: translate3d(5%, 3%, 0) rotate(8deg); }
+}
+
+.animate-fade-up { animation: fadeUp 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animate-fade-in { animation: fadeIn 500ms ease-out both; }
+.animate-soft-float { animation: softFloat 4s ease-in-out infinite; }
+.animate-hero-slide { animation: heroSlideIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+
+.bg-garden-pattern {
+  isolation: isolate;
+}
+
+.bg-garden-pattern::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(39, 92, 61, 0.13) 0.7px, transparent 0.7px);
+  background-size: 28px 28px;
+  content: '';
+  opacity: 0.32;
+}
+
+.ambient-orb { will-change: transform; }
+.ambient-orb-one { animation: ambientFloat 21s ease-in-out infinite alternate; }
+.ambient-orb-two { animation: ambientFloat 24s ease-in-out -8s infinite alternate-reverse; }
+.ambient-orb-three { animation: ambientFloat 19s ease-in-out -5s infinite alternate; }
+.leaf-silhouette { animation: leafSway 17s ease-in-out infinite; will-change: transform; }
+.leaf-silhouette-two { animation-duration: 20s; animation-delay: -6s; }
+.leaf-silhouette-three { animation-duration: 14s; animation-delay: -3s; }
+.leaf-silhouette-four { animation-duration: 19s; animation-delay: -10s; }
+.leaf-silhouette-five { animation-duration: 15s; animation-delay: -8s; }
+.garden-mote { animation: pollenDrift 13s ease-in-out infinite; will-change: transform, opacity; }
+.garden-mote-two { animation-duration: 17s; animation-delay: -7s; }
+.garden-mote-three { animation-duration: 15s; animation-delay: -4s; }
+.garden-mote-four { animation-duration: 19s; animation-delay: -11s; }
+.garden-mote-five { animation-duration: 16s; animation-delay: -9s; }
+.garden-background-video { animation: gardenVideoDrift 34s ease-in-out infinite alternate; will-change: transform; }
+.garden-sunbeam {
+  background: radial-gradient(ellipse at 30% 35%, rgba(255, 249, 219, 0.5), transparent 42%);
+  filter: blur(28px);
+  animation: sunbeamSweep 27s ease-in-out infinite alternate;
+  will-change: opacity, transform;
 }
 
 /* Custom scrollbar */
@@ -31,4 +146,19 @@ h1, h2, h3, .font-display {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-background-video {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

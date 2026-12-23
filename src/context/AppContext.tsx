@@ -35,6 +35,7 @@ interface AppContextType {
   setRole: (role: UserRole) => void;
   login: (role: UserRole, name?: string, email?: string) => void;
   logout: () => void;
+  updateUserProfile: (updates: Partial<AppUser>) => void;
   
   // Cart Actions
   addToCart: (product: Product, quantity?: number) => { success: boolean; message: string };
@@ -91,6 +92,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       email: 'sathish050405@gmail.com',
       role: 'customer',
       phone: '+91 98401 23456',
+      address: 'Flat 302, Green Meadows Apartment, 5th Cross Road, Anna Nagar',
       city: 'Madurai',
       pincode: '625020',
     };
@@ -251,6 +253,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         email: 'sathish050405@gmail.com',
         role: 'customer',
         phone: '+91 98401 23456',
+        address: 'Flat 302, Green Meadows Apartment, 5th Cross Road, Anna Nagar',
         city: currentLocation.city,
         pincode: currentLocation.pincode,
       });
@@ -307,6 +310,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         email: email || 'sathish050405@gmail.com',
         role: 'customer',
         phone: '+91 98401 23456',
+        address: 'Flat 302, Green Meadows Apartment, 5th Cross Road, Anna Nagar',
         city: currentLocation.city,
         pincode: currentLocation.pincode,
       });
@@ -317,8 +321,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logout = () => {
     setCurrentUser(null);
+    localStorage.removeItem(LOCAL_STORAGE_KEYS.USER);
     setCurrentRole('customer');
     showToast('Signed out of GreenGrow');
+  };
+
+  const updateUserProfile = (updates: Partial<AppUser>) => {
+    setCurrentUser((prev) => {
+      if (!prev) return prev;
+      return { ...prev, ...updates };
+    });
+    showToast('Profile details saved successfully');
   };
 
   const getSellerById = (sellerId: string): SellerGarden | undefined => {
@@ -477,6 +490,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setRole,
         login,
         logout,
+        updateUserProfile,
         addToCart,
         removeFromCart,
         updateCartQuantity,

@@ -732,6 +732,9 @@ export const SellerDashboardPage: React.FC = () => {
                     <option value="Vegetables">Vegetables</option>
                     <option value="Fruits">Fruits</option>
                     <option value="Leafy Greens">Leafy Greens</option>
+                    <option value="Plants">Terrace Plants</option>
+                    <option value="Seeds & Kits">Seeds &amp; Grow Kits</option>
+                    <option value="Organic Compost">Organic Compost</option>
                   </select>
                 </div>
 

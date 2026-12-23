@@ -2,18 +2,14 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Sprout,
-  Store,
-  Compass,
   CheckCircle2,
-  ShieldCheck,
   MapPin,
-  Clock,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { SELLER_GARDEN_IMAGE } from '../data/mockData';
+import { TESTIMONIALS } from '../data/mockData';
 
 export const SellerRegisterPage: React.FC = () => {
-  const { updateSeller, sellers, login } = useApp();
+  const { login } = useApp();
   const navigate = useNavigate();
 
   const [gardenName, setGardenName] = useState('');
@@ -39,7 +35,8 @@ export const SellerRegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 pb-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl space-y-8">
       
       {/* Hero Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -271,6 +268,46 @@ export const SellerRegisterPage: React.FC = () => {
         </button>
 
       </form>
+      </div>
+
+      <section className="mx-auto w-full max-w-5xl">
+        <div className="mb-6 text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">Simple and local</span>
+          <h2 className="mt-1 font-display text-2xl font-bold text-stone-900 sm:text-3xl">How GreenGrow Works</h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-stone-600">A simple way to share your terrace harvest with nearby customers.</p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            { number: '01', title: 'List your garden harvest', description: 'Add your garden details and share the produce available to your neighbours.', icon: Sprout },
+            { number: '02', title: 'Set your delivery radius', description: 'Choose how far you deliver, or let customers collect directly from your garden.', icon: MapPin },
+            { number: '03', title: 'Prepare local orders', description: 'Connect with nearby customers and hand over fresh harvests locally.', icon: CheckCircle2 },
+          ].map(({ number, title, description, icon: Icon }) => (
+            <article key={number} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between"><span className="text-xs font-bold tracking-widest text-emerald-700">STEP {number}</span><Icon className="h-5 w-5 text-emerald-700" /></div>
+              <h3 className="mt-4 font-display text-base font-bold text-stone-900">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600">{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-5xl">
+        <div className="mb-6 text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">Real stories</span>
+          <h2 className="mt-1 font-display text-2xl font-bold text-stone-900 sm:text-3xl">Customer Testimonials</h2>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {TESTIMONIALS.slice(0, 3).map((testimonial) => (
+            <article key={testimonial.id} className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+              <div>
+                <div className="mb-3 flex gap-1 text-amber-500" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <span key={index}>★</span>)}</div>
+                <p className="text-sm italic leading-relaxed text-stone-700">“{testimonial.comment}”</p>
+              </div>
+              <div className="mt-5 border-t border-stone-100 pt-3"><p className="text-sm font-bold text-stone-900">{testimonial.name}</p><p className="mt-0.5 text-xs text-stone-500">{testimonial.role} · {testimonial.city}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
 
     </div>
   );
