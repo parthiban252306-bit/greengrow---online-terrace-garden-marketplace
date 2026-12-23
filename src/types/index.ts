@@ -1,4 +1,4 @@
-export type ProductCategory = 'Vegetables' | 'Fruits' | 'Leafy Greens';
+export type ProductCategory = 'Vegetables' | 'Fruits' | 'Leafy Greens' | 'Plants' | 'Seeds & Kits' | 'Organic Compost';
 
 export type ProductUnit = 'kg' | 'gram' | 'bunch';
 

@@ -16,7 +16,7 @@ import { useApp } from '../../context/AppContext';
 import { Product } from '../../types';
 import { evaluateDeliveryEligibility } from '../../services/distanceService';
 
-const CATEGORIES = ['All', 'Vegetables', 'Fruits', 'Leafy Greens'] as const;
+const CATEGORIES = ['All', 'Vegetables', 'Fruits', 'Leafy Greens', 'Plants', 'Seeds & Kits', 'Organic Compost'] as const;
 
 export const BrowseProductsSection: React.FC = () => {
   const {

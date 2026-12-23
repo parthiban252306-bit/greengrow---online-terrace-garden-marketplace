@@ -48,15 +48,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   return (
-    <div className="group relative bg-white rounded-2xl border border-stone-200 hover:border-emerald-300 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-white/90 shadow-xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg">
       {/* Product Image */}
-      <div className="relative aspect-4/3 bg-stone-100 overflow-hidden">
+      <div className="relative h-48 w-full overflow-hidden bg-stone-100 sm:h-52">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <img
             src={product.imageUrl}
             alt={product.name}
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-103"
+            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
 
@@ -68,7 +68,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <button
             type="button"
             onClick={handleWishlist}
-            className={`pointer-events-auto p-1.5 rounded-full bg-white/90 backdrop-blur-xs transition-colors shadow-xs ${
+            className={`pointer-events-auto rounded-full bg-white/90 p-1.5 shadow-xs backdrop-blur-xs transition-all duration-200 hover:scale-105 active:scale-[0.98] ${
               isWishlisted
                 ? 'text-rose-600 bg-rose-50'
                 : 'text-stone-500 hover:text-rose-600 hover:bg-white'
@@ -141,10 +141,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <button
             type="button"
             onClick={handleAddToCart}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs active:scale-[0.98] ${
               cartItem
                 ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                : 'bg-emerald-800 hover:bg-emerald-900 text-white'
+            : 'bg-emerald-800 hover:bg-emerald-900 text-white'
             }`}
           >
             {cartItem ? (

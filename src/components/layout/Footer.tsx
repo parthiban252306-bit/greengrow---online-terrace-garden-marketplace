@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sprout, Compass, ShieldCheck, HeartHandshake, Phone, Mail, MapPin } from 'lucide-react';
+import { Compass, ShieldCheck, HeartHandshake, Phone, Mail, MapPin } from 'lucide-react';
+import { AnimatedGreenGrowLogo } from '../shared/AnimatedGreenGrowLogo';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#14422B] text-emerald-100/90 pt-16 pb-12 border-t border-emerald-950 mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         
         {/* Upper Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-emerald-800/60">
@@ -13,9 +14,7 @@ export const Footer: React.FC = () => {
           {/* Brand info */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-2.5 text-white">
-              <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
-                <Sprout className="w-5 h-5" />
-              </div>
+              <AnimatedGreenGrowLogo variant="dark" mode="breeze" showHalo className="h-9 w-9 shrink-0" />
               <span className="text-xl font-extrabold tracking-tight font-display">
                 Green<span className="text-emerald-400">Grow</span>
               </span>

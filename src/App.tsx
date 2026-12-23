@@ -18,6 +18,7 @@ import { WishlistPage } from './pages/WishlistPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { CustomerDashboardPage } from './pages/CustomerDashboardPage';
 import { AboutUsPage } from './pages/AboutUsPage';
+import { GardenBackground } from './components/shared/GardenBackground';
 import { CheckCircle2 } from 'lucide-react';
 
 // Scroll to top on route change
@@ -49,29 +50,32 @@ export default function App() {
     <AppProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-stone-900 selection:bg-emerald-200 selection:text-emerald-950">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/products" element={<ProductsPage />} />
-              <Route path="/product/:id" element={<ProductDetailPage />} />
-              <Route path="/cart" element={<CartPage />} />
-              <Route path="/checkout" element={<CheckoutPage />} />
-              <Route path="/order-confirmation/:id" element={<OrderConfirmationPage />} />
-              <Route path="/orders" element={<MyOrdersPage />} />
-              <Route path="/customer-dashboard" element={<CustomerDashboardPage />} />
-              <Route path="/seller-dashboard" element={<SellerDashboardPage />} />
-              <Route path="/seller-register" element={<SellerRegisterPage />} />
-              <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
-              <Route path="/auth" element={<AuthPage />} />
-              <Route path="/wishlist" element={<WishlistPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/about" element={<AboutUsPage />} />
-            </Routes>
-          </main>
-          <Footer />
-          <ToastRenderer />
+        <div className="relative isolate min-h-screen">
+          <GardenBackground />
+          <div className="relative z-10 flex min-h-screen flex-col text-stone-900 selection:bg-emerald-200 selection:text-emerald-950">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/product/:id" element={<ProductDetailPage />} />
+                <Route path="/cart" element={<CartPage />} />
+                <Route path="/checkout" element={<CheckoutPage />} />
+                <Route path="/order-confirmation/:id" element={<OrderConfirmationPage />} />
+                <Route path="/orders" element={<MyOrdersPage />} />
+                <Route path="/customer-dashboard" element={<CustomerDashboardPage />} />
+                <Route path="/seller-dashboard" element={<SellerDashboardPage />} />
+                <Route path="/seller-register" element={<SellerRegisterPage />} />
+                <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
+                <Route path="/auth" element={<AuthPage />} />
+                <Route path="/wishlist" element={<WishlistPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/about" element={<AboutUsPage />} />
+              </Routes>
+            </main>
+            <Footer />
+            <ToastRenderer />
+          </div>
         </div>
       </BrowserRouter>
     </AppProvider>
