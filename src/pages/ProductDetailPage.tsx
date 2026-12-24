@@ -23,6 +23,7 @@ export const ProductDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const {
     products,
+    currentUser,
     getSellerById,
     currentLocation,
     addToCart,
@@ -33,9 +34,16 @@ export const ProductDetailPage: React.FC = () => {
 
   const [quantity, setQuantity] = useState(1);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [selectedGalleryImage, setSelectedGalleryImage] = useState<string | null>(null);
 
   const product = products.find((p) => p.id === id);
   const seller = product ? getSellerById(product.sellerId) : undefined;
+  const galleryImages = product
+    ? [product.imageUrl, ...(seller?.gardenPhotos || []).filter((image) => image !== product.imageUrl)]
+    : [];
+  const activeGalleryImage = selectedGalleryImage && galleryImages.includes(selectedGalleryImage)
+    ? selectedGalleryImage
+    : galleryImages[0];
 
   if (!product) {
     return (
@@ -78,6 +86,20 @@ export const ProductDetailPage: React.FC = () => {
     addToCart(product, quantity);
   };
 
+  const handleBuyNow = () => {
+    const result = addToCart(product, quantity);
+    if (result.success) navigate(currentUser ? '/checkout' : '/auth?redirect=%2Fcheckout');
+  };
+
+  const handleToggleWishlist = () => {
+    if (!currentUser) {
+      const returnToProduct = `/product/${product.id}`;
+      navigate(`/auth?redirect=${encodeURIComponent(returnToProduct)}&intent=wishlist&productId=${encodeURIComponent(product.id)}`);
+      return;
+    }
+    toggleWishlist(product.id);
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
@@ -99,7 +121,7 @@ export const ProductDetailPage: React.FC = () => {
         <div className="lg:col-span-7 space-y-6">
           <div className="relative rounded-3xl overflow-hidden bg-stone-100 border border-stone-200 aspect-4/3 shadow-sm">
             <img
-              src={product.imageUrl}
+              src={activeGalleryImage}
               alt={product.name}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
@@ -114,6 +136,15 @@ export const ProductDetailPage: React.FC = () => {
               </div>
             )}
           </div>
+          {galleryImages.length > 1 && (
+            <div className="flex gap-3 overflow-x-auto pb-1" aria-label="Product image gallery">
+              {galleryImages.map((image, index) => (
+                <button key={image} type="button" onClick={() => setSelectedGalleryImage(image)} aria-label={`Show product image ${index + 1}`} aria-pressed={activeGalleryImage === image} className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 transition ${activeGalleryImage === image ? 'border-emerald-700' : 'border-transparent hover:border-emerald-300'}`}>
+                  <img src={image} alt="" className="h-full w-full object-cover object-center" />
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Description & Harvest Details */}
           <div className="bg-white rounded-2xl p-6 border border-stone-200 space-y-4">
@@ -331,7 +362,16 @@ export const ProductDetailPage: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => toggleWishlist(product.id)}
+                onClick={handleBuyNow}
+                disabled={!distanceInfo.isDeliveryAvailable && !seller?.allowsPickup}
+                className="w-full rounded-xl border border-emerald-800 bg-white px-4 py-3 text-sm font-bold text-emerald-900 transition-all hover:bg-emerald-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:border-stone-200 disabled:bg-stone-100 disabled:text-stone-400"
+              >
+                Buy Now
+              </button>
+
+              <button
+                type="button"
+                onClick={handleToggleWishlist}
                 className={`w-full py-2.5 px-4 rounded-xl font-semibold text-xs border transition-colors flex items-center justify-center gap-2 ${
                   isWishlisted
                     ? 'bg-rose-50 border-rose-200 text-rose-700'

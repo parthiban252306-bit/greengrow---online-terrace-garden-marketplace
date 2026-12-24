@@ -45,7 +45,7 @@ export const OrderConfirmationPage: React.FC = () => {
 
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
-            to="/orders"
+            to="/customer-dashboard"
             className="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold rounded-xl transition-colors shadow-2xs flex items-center gap-2"
           >
             <span>Track in My Orders</span>

@@ -105,7 +105,7 @@ export interface Order {
   subtotal: number;
   totalAmount: number;
   status: OrderStatus;
-  paymentMethod: 'Cash on Delivery' | 'UPI on Delivery' | 'Online (Demo)';
+  paymentMethod: 'Cash on Delivery' | 'UPI on Delivery' | 'Online Payment' | 'Online (Demo)';
   createdAt: string;
   estimatedDeliveryTime?: string;
   pickupInstructions?: string;

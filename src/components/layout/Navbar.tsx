@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   MapPin,
@@ -17,6 +17,7 @@ import {
 import { AnimatedGreenGrowLogo } from '../shared/AnimatedGreenGrowLogo';
 import { useApp } from '../../context/AppContext';
 import { LocationModal } from '../shared/LocationModal';
+import { CartDrawer } from '../shared/CartDrawer';
 
 export const Navbar: React.FC = () => {
   const {
@@ -25,15 +26,41 @@ export const Navbar: React.FC = () => {
     wishlist,
     currentUser,
     currentRole,
-    setRole,
     logout,
   } = useApp();
 
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isUserMenuOpen) return;
+
+    const handleOutsidePress = (event: MouseEvent | TouchEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
+        setIsUserMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsUserMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsidePress);
+    document.addEventListener('touchstart', handleOutsidePress);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsidePress);
+      document.removeEventListener('touchstart', handleOutsidePress);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isUserMenuOpen]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,8 +150,10 @@ export const Navbar: React.FC = () => {
             </Link>
 
             {/* Cart Trigger */}
-            <Link
-              to="/cart"
+            <button
+              type="button"
+              onClick={() => setIsCartDrawerOpen(true)}
+              aria-label={`Open cart, ${cartItemCount} items`}
               className="relative flex items-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 rounded-xl font-semibold text-xs transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30 border border-emerald-200 shadow-2xs"
             >
               <ShoppingBag className="w-4 h-4 text-emerald-800" />
@@ -134,15 +163,15 @@ export const Navbar: React.FC = () => {
                   {cartItemCount}
                 </span>
               )}
-            </Link>
+            </button>
 
             {/* Role & User Profile Dropdown */}
-            <div className="relative">
+            <div ref={userMenuRef} className="relative">
               <button
                 type="button"
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                 className="flex items-center gap-1.5 p-1.5 rounded-xl border border-stone-200 hover:border-emerald-300 text-stone-700 hover:bg-stone-50 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30"
-                title="Account & Role Switcher"
+                title="Account"
               >
                 <div className="w-7 h-7 rounded-lg bg-stone-200 text-stone-700 flex items-center justify-center text-xs font-bold">
                   {currentUser ? currentUser.name.charAt(0) : <User className="w-4 h-4" />}
@@ -163,57 +192,6 @@ export const Navbar: React.FC = () => {
                     <p className="text-stone-500 truncate text-[11px]">
                       {currentUser?.email || 'Not logged in'}
                     </p>
-                    <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">
-                      Current: {currentRole}
-                    </div>
-                  </div>
-
-                  {/* Switch Demo Roles directly */}
-                  <div className="px-4 py-2 border-b border-stone-100 bg-stone-50/50">
-                    <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
-                      Quick Demo Role Switcher:
-                    </span>
-                    <div className="grid grid-cols-3 gap-1">
-                      <button
-                        onClick={() => {
-                          setRole('customer');
-                          navigate('/customer-dashboard');
-                        }}
-                        className={`py-1 text-center font-medium rounded-md text-[11px] ${
-                          currentRole === 'customer'
-                            ? 'bg-emerald-800 text-white font-bold'
-                            : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-100'
-                        }`}
-                      >
-                        Customer
-                      </button>
-                      <button
-                        onClick={() => {
-                          setRole('seller');
-                          navigate('/seller-dashboard');
-                        }}
-                        className={`py-1 text-center font-medium rounded-md text-[11px] ${
-                          currentRole === 'seller'
-                            ? 'bg-emerald-800 text-white font-bold'
-                            : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-100'
-                        }`}
-                      >
-                        Seller
-                      </button>
-                      <button
-                        onClick={() => {
-                          setRole('admin');
-                          navigate('/admin-dashboard');
-                        }}
-                        className={`py-1 text-center font-medium rounded-md text-[11px] ${
-                          currentRole === 'admin'
-                            ? 'bg-emerald-800 text-white font-bold'
-                            : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-100'
-                        }`}
-                      >
-                        Admin
-                      </button>
-                    </div>
                   </div>
 
                   {/* Links */}
@@ -225,34 +203,9 @@ export const Navbar: React.FC = () => {
                       <LayoutDashboard className="w-4 h-4 text-emerald-700" />
                       <span>Customer Dashboard</span>
                     </Link>
-                    <Link
-                      to="/orders"
-                      className="flex items-center gap-2 px-4 py-2 hover:bg-stone-50 text-stone-700 font-medium"
-                    >
-                      <ShoppingBag className="w-4 h-4 text-stone-400" />
-                      <span>My Orders & Tracking</span>
-                    </Link>
-                    <Link
-                      to="/profile"
-                      className="flex items-center gap-2 px-4 py-2 hover:bg-stone-50 text-stone-700 font-medium"
-                    >
-                      <User className="w-4 h-4 text-stone-400" />
-                      <span>Customer Profile</span>
-                    </Link>
-                    <Link
-                      to="/seller-dashboard"
-                      className="flex items-center gap-2 px-4 py-2 hover:bg-stone-50 text-stone-700 font-medium"
-                    >
-                      <Store className="w-4 h-4 text-emerald-700" />
-                      <span>Seller Dashboard</span>
-                    </Link>
-                    <Link
-                      to="/admin-dashboard"
-                      className="flex items-center gap-2 px-4 py-2 hover:bg-stone-50 text-stone-700 font-medium"
-                    >
-                      <ShieldCheck className="w-4 h-4 text-stone-400" />
-                      <span>Admin Portal</span>
-                    </Link>
+                    <Link to="/help" className="flex items-center gap-2 px-4 py-2 font-medium text-stone-700 hover:bg-stone-50"><span className="h-4 w-4 text-center text-stone-400">?</span><span>Help &amp; Support</span></Link>
+                    {currentRole === 'seller' && <Link to="/seller-dashboard" className="flex items-center gap-2 px-4 py-2 font-medium text-stone-700 hover:bg-stone-50"><Store className="h-4 w-4 text-emerald-700" /><span>Seller Dashboard</span></Link>}
+                    {currentRole === 'admin' && <Link to="/admin-dashboard" className="flex items-center gap-2 px-4 py-2 font-medium text-stone-700 hover:bg-stone-50"><ShieldCheck className="h-4 w-4 text-stone-400" /><span>Admin Portal</span></Link>}
                   </div>
 
                   <div className="pt-1 border-t border-stone-100">
@@ -370,13 +323,7 @@ export const Navbar: React.FC = () => {
               >
                 Customer Dashboard
               </Link>
-              <Link
-                to="/orders"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="py-1.5 hover:text-emerald-800"
-              >
-                My Orders & Tracking
-              </Link>
+              <Link to="/help" onClick={() => setIsMobileMenuOpen(false)} className="py-1.5 hover:text-emerald-800">Help &amp; Support</Link>
               <Link
                 to="/about"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -394,6 +341,7 @@ export const Navbar: React.FC = () => {
         isOpen={isLocationModalOpen}
         onClose={() => setIsLocationModalOpen(false)}
       />
+      <CartDrawer isOpen={isCartDrawerOpen} onClose={() => setIsCartDrawerOpen(false)} />
     </>
   );
 };

@@ -13,8 +13,8 @@ interface AnimatedGreenGrowLogoProps {
 
 const modeMotion: Record<LogoMotionMode, { animate: Record<string, number[]>; duration: number }> = {
   sprout: { animate: { opacity: [0.72, 1], scale: [0.88, 1], rotate: [-5, 0], y: [5, 0] }, duration: 0.8 },
-  breeze: { animate: { y: [0, -5, 0], rotate: [0, -6, 0, 6, 0], scale: [1, 1.08, 1] }, duration: 4.4 },
-  pulse: { animate: { scale: [1, 1.12, 1] }, duration: 3.8 },
+  breeze: { animate: { y: [0, -6, 0], rotate: [0, -9, 0, 9, 0], scale: [1, 1.1, 1] }, duration: 3.0 },
+  pulse: { animate: { scale: [1, 1.14, 1] }, duration: 2.8 },
 };
 
 export const AnimatedGreenGrowLogo: React.FC<AnimatedGreenGrowLogoProps> = ({

@@ -43,17 +43,15 @@ export const CheckoutPage: React.FC = () => {
   );
 
   // Address fields
-  const [fullName, setFullName] = useState(currentUser?.name || 'Sathish Kumar');
-  const [phone, setPhone] = useState(currentUser?.phone || '+91 98401 23456');
-  const [streetAddress, setStreetAddress] = useState(
-    currentUser?.address || 'Flat 302, Green Meadows Apartment, 5th Cross Road'
-  );
+  const [fullName, setFullName] = useState(currentUser?.name || '');
+  const [phone, setPhone] = useState(currentUser?.phone || '');
+  const [streetAddress, setStreetAddress] = useState(currentUser?.address || '');
   const [city, setCity] = useState(currentUser?.city || currentLocation.city || 'Madurai');
   const [pincode, setPincode] = useState(currentUser?.pincode || currentLocation.pincode || '625020');
   const [deliveryNotes, setDeliveryNotes] = useState('');
 
   // Payment method
-  const [paymentMethod, setPaymentMethod] = useState<'UPI on Delivery' | 'Cash on Delivery' | 'Online (Demo)'>(
+  const [paymentMethod, setPaymentMethod] = useState<'UPI on Delivery' | 'Cash on Delivery' | 'Online Payment'>(
     'UPI on Delivery'
   );
 
@@ -361,9 +359,9 @@ export const CheckoutPage: React.FC = () => {
                   desc: 'Pay cash directly to gardener or delivery courier',
                 },
                 {
-                  id: 'Online (Demo)',
-                  title: 'Instant Online Demo Payment',
-                  desc: 'Simulated prepaid transaction with immediate confirmation',
+                  id: 'Online Payment',
+                  title: 'Online Payment',
+                  desc: 'Select an online payment method for your order',
                 },
               ].map((m) => (
                 <label
