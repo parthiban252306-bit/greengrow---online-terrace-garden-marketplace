@@ -9,7 +9,6 @@ import {
   Heart,
   User,
   LogIn,
-  AlertCircle,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LocationModal } from '../components/shared/LocationModal';
@@ -47,7 +46,6 @@ const MOBILE_TABS: {
 export const CustomerDashboardPage: React.FC = () => {
   const {
     currentUser,
-    currentRole,
     currentLocation,
     orders,
     products,
@@ -55,7 +53,6 @@ export const CustomerDashboardPage: React.FC = () => {
     cartTotal,
     wishlist,
     addToCart,
-    setRole,
   } = useApp();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -85,14 +82,11 @@ export const CustomerDashboardPage: React.FC = () => {
     setSearchParams({ tab }, { replace: true });
   };
 
-  // Filter customer orders (supports active logged-in customer + demo/guest orders in local session)
+  // Only show orders created by the signed-in customer.
   const customerOrders = useMemo(() => {
     if (!currentUser) return [];
     return orders.filter(
-      (o) =>
-        o.customerId === currentUser.id ||
-        o.customerId === 'cust-demo' ||
-        o.customerId === 'cust-guest'
+      (o) => o.customerId === currentUser.id
     );
   }, [orders, currentUser]);
 
@@ -133,13 +127,6 @@ export const CustomerDashboardPage: React.FC = () => {
             >
               Sign In / Register
             </Link>
-            <button
-              type="button"
-              onClick={() => setRole('customer')}
-              className="px-5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold rounded-xl transition-colors"
-            >
-              Continue as Demo Customer
-            </button>
           </div>
         </div>
       </div>
@@ -149,25 +136,6 @@ export const CustomerDashboardPage: React.FC = () => {
   return (
     <div className="bg-gradient-to-b from-emerald-50/40 via-[#FAF9F5] to-[#FAF9F5] min-h-[calc(100vh-8rem)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-        {/* Role Switch Banner if user is currently browsing in Seller/Admin mode */}
-        {currentRole !== 'customer' && (
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-amber-950 font-medium">
-              <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" />
-              <span>
-                You are currently viewing in <strong>{currentRole.toUpperCase()}</strong> mode.
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setRole('customer')}
-              className="px-3.5 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl transition-colors"
-            >
-              Switch to Customer View
-            </button>
-          </div>
-        )}
-
         {/* Mobile / Tablet Navigation Bar */}
         <div className="lg:hidden space-y-3">
           <div className="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-emerald-100 shadow-2xs">

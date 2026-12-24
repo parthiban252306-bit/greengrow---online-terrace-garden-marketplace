@@ -28,12 +28,13 @@ interface AppContextType {
   wishlist: string[];
   orders: Order[];
   toastMessage: string | null;
+  notifications: AppNotification[];
 
   // Actions
   setCurrentLocation: (location: UserLocation) => void;
   setCustomLocation: (name: string, city: string, pincode: string) => void;
   setRole: (role: UserRole) => void;
-  login: (role: UserRole, name?: string, email?: string) => void;
+  login: (role: UserRole, name?: string, email?: string, phone?: string) => void;
   logout: () => void;
   updateUserProfile: (updates: Partial<AppUser>) => void;
   
@@ -62,6 +63,16 @@ interface AppContextType {
 
   // Toast
   showToast: (msg: string) => void;
+  markNotificationRead: (notificationId: string) => void;
+  markAllNotificationsRead: () => void;
+}
+
+export interface AppNotification {
+  id: string;
+  title: string;
+  message: string;
+  createdAt: string;
+  read: boolean;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -74,6 +85,7 @@ const LOCAL_STORAGE_KEYS = {
   PRODUCTS: 'greengrow_products_v1',
   SELLERS: 'greengrow_sellers_v1',
   ORDERS: 'greengrow_orders_v1',
+  NOTIFICATIONS: 'greengrow_notifications_v1',
 };
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -81,21 +93,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [currentUser, setCurrentUser] = useState<AppUser | null>(() => {
     try {
       const saved = localStorage.getItem(LOCAL_STORAGE_KEYS.USER);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsedUser = JSON.parse(saved) as AppUser;
+        if (parsedUser.id && parsedUser.id !== 'cust-demo') return parsedUser;
+        localStorage.removeItem(LOCAL_STORAGE_KEYS.USER);
+      }
     } catch {
       // ignore
     }
-    // Default active user is Customer demo
-    return {
-      id: 'cust-demo',
-      name: 'Sathish Kumar',
-      email: 'sathish050405@gmail.com',
-      role: 'customer',
-      phone: '+91 98401 23456',
-      address: 'Flat 302, Green Meadows Apartment, 5th Cross Road, Anna Nagar',
-      city: 'Madurai',
-      pincode: '625020',
-    };
+    return null;
   });
 
   const [currentRole, setCurrentRole] = useState<UserRole>(currentUser?.role || 'customer');
@@ -152,7 +158,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {
       // ignore
     }
-    return ['prod-1', 'prod-3'];
+    return [];
   });
 
   // Orders
@@ -167,6 +173,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [notifications, setNotifications] = useState<AppNotification[]>(() => {
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEYS.NOTIFICATIONS);
+      return saved ? JSON.parse(saved) as AppNotification[] : [];
+    } catch {
+      return [];
+    }
+  });
 
   // Sync to localStorage
   useEffect(() => {
@@ -200,11 +214,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem(LOCAL_STORAGE_KEYS.ORDERS, JSON.stringify(orders));
   }, [orders]);
 
+  useEffect(() => {
+    localStorage.setItem(LOCAL_STORAGE_KEYS.NOTIFICATIONS, JSON.stringify(notifications));
+  }, [notifications]);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage((current) => (current === msg ? null : current));
     }, 3200);
+  };
+
+  const markNotificationRead = (notificationId: string) => {
+    setNotifications((prev) => prev.map((notification) => notification.id === notificationId ? { ...notification, read: true } : notification));
+  };
+
+  const markAllNotificationsRead = () => {
+    setNotifications((prev) => prev.map((notification) => ({ ...notification, read: true })));
   };
 
   const setCurrentLocation = (loc: UserLocation) => {
@@ -252,8 +278,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         name: 'Sathish Kumar',
         email: 'sathish050405@gmail.com',
         role: 'customer',
-        phone: '+91 98401 23456',
-        address: 'Flat 302, Green Meadows Apartment, 5th Cross Road, Anna Nagar',
         city: currentLocation.city,
         pincode: currentLocation.pincode,
       });
@@ -283,7 +307,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const login = (role: UserRole, name?: string, email?: string) => {
+  const login = (role: UserRole, name?: string, email?: string, phone?: string) => {
     if (role === 'seller') {
       const seller = sellers[0];
       setCurrentUser({
@@ -306,11 +330,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } else {
       setCurrentUser({
         id: `cust-${Date.now()}`,
-        name: name || 'Sathish Kumar',
-        email: email || 'sathish050405@gmail.com',
+        name: name || 'GreenGrow Customer',
+        email: email || '',
         role: 'customer',
-        phone: '+91 98401 23456',
-        address: 'Flat 302, Green Meadows Apartment, 5th Cross Road, Anna Nagar',
+        phone: phone || '',
         city: currentLocation.city,
         pincode: currentLocation.pincode,
       });
@@ -461,6 +484,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       estimatedDeliveryTime: orderData.fulfillmentType === 'Delivery' ? 'Today in 2-3 hours' : 'Ready within 1 hour',
     };
     setOrders((prev) => [newOrder, ...prev]);
+    setNotifications((prev) => [{
+      id: `notification-${newOrderId}`,
+      title: 'Order confirmed',
+      message: `Your order ${newOrderId} has been placed successfully.`,
+      createdAt: newOrder.createdAt,
+      read: false,
+    }, ...prev]);
     clearCart();
     return newOrderId;
   };
@@ -469,6 +499,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setOrders((prev) =>
       prev.map((ord) => (ord.id === orderId ? { ...ord, status } : ord))
     );
+    setNotifications((prev) => [{
+      id: `notification-${orderId}-${Date.now()}`,
+      title: 'Order update',
+      message: `Order ${orderId}: ${status}.`,
+      createdAt: new Date().toISOString(),
+      read: false,
+    }, ...prev]);
     showToast(`Order #${orderId} status updated to ${status}`);
   };
 
@@ -485,6 +522,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         wishlist,
         orders,
         toastMessage,
+        notifications,
         setCurrentLocation,
         setCustomLocation,
         setRole,
@@ -507,6 +545,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         createOrder,
         updateOrderStatus,
         showToast,
+        markNotificationRead,
+        markAllNotificationsRead,
       }}
     >
       {children}

@@ -11,6 +11,16 @@
     --color-sage: #DDEBDD;
     --color-terracotta: #C65D32;
   }
+
+  html {
+    font-size: 16.5px;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 18px;
+    }
+  }
 }
 
 body {

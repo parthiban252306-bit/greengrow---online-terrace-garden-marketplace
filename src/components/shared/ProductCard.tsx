@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Heart, Plus, ShoppingBag, Check, Store } from 'lucide-react';
 import { Product } from '../../types';
 import { useApp } from '../../context/AppContext';
@@ -11,7 +11,8 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { currentLocation, getSellerById, addToCart, cart, isInWishlist, toggleWishlist } = useApp();
+  const { currentUser, currentLocation, getSellerById, addToCart, cart, isInWishlist, toggleWishlist } = useApp();
+  const navigate = useNavigate();
   const seller = getSellerById(product.sellerId);
 
   const cartItem = cart.find((i) => i.product.id === product.id);
@@ -44,6 +45,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const handleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!currentUser) {
+      const returnToProduct = `/product/${product.id}`;
+      navigate(`/auth?redirect=${encodeURIComponent(returnToProduct)}&intent=wishlist&productId=${encodeURIComponent(product.id)}`);
+      return;
+    }
     toggleWishlist(product.id);
   };
 

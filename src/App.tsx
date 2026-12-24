@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -9,17 +9,28 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
-import { MyOrdersPage } from './pages/MyOrdersPage';
 import { SellerDashboardPage } from './pages/SellerDashboardPage';
 import { SellerRegisterPage } from './pages/SellerRegisterPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AuthPage } from './pages/AuthPage';
 import { WishlistPage } from './pages/WishlistPage';
-import { ProfilePage } from './pages/ProfilePage';
 import { CustomerDashboardPage } from './pages/CustomerDashboardPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { GardenBackground } from './components/shared/GardenBackground';
+import { HelpPage } from './pages/HelpPage';
 import { CheckCircle2 } from 'lucide-react';
+
+function RequireAuth({ children, role }: { children: React.ReactNode; role?: 'customer' | 'seller' | 'admin' }) {
+  const { currentUser } = useApp();
+  const location = useLocation();
+
+  if (!currentUser) {
+    const redirect = `${location.pathname}${location.search}`;
+    return <Navigate to={`/auth?redirect=${encodeURIComponent(redirect)}`} replace />;
+  }
+  if (role && currentUser.role !== role) return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -60,16 +71,15 @@ export default function App() {
                 <Route path="/products" element={<ProductsPage />} />
                 <Route path="/product/:id" element={<ProductDetailPage />} />
                 <Route path="/cart" element={<CartPage />} />
-                <Route path="/checkout" element={<CheckoutPage />} />
-                <Route path="/order-confirmation/:id" element={<OrderConfirmationPage />} />
-                <Route path="/orders" element={<MyOrdersPage />} />
-                <Route path="/customer-dashboard" element={<CustomerDashboardPage />} />
-                <Route path="/seller-dashboard" element={<SellerDashboardPage />} />
+                <Route path="/checkout" element={<RequireAuth><CheckoutPage /></RequireAuth>} />
+                <Route path="/order-confirmation/:id" element={<RequireAuth><OrderConfirmationPage /></RequireAuth>} />
+                <Route path="/customer-dashboard" element={<RequireAuth role="customer"><CustomerDashboardPage /></RequireAuth>} />
+                <Route path="/seller-dashboard" element={<RequireAuth role="seller"><SellerDashboardPage /></RequireAuth>} />
                 <Route path="/seller-register" element={<SellerRegisterPage />} />
-                <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
+                <Route path="/admin-dashboard" element={<RequireAuth role="admin"><AdminDashboardPage /></RequireAuth>} />
                 <Route path="/auth" element={<AuthPage />} />
-                <Route path="/wishlist" element={<WishlistPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/wishlist" element={<RequireAuth role="customer"><WishlistPage /></RequireAuth>} />
+                <Route path="/help" element={<HelpPage />} />
                 <Route path="/about" element={<AboutUsPage />} />
               </Routes>
             </main>
